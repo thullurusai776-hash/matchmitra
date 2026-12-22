@@ -1,0 +1,224 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101820">
+<title>MatchMitra - Cricket Platform</title>
+
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #101820;
+  color: white;
+}
+header {
+  padding: 20px;
+  background: #192631;
+  border-bottom: 2px solid #d9a441;
+}
+.logo { color: #f4c66b; font-size: 25px; font-weight: bold; }
+.tagline { color: #bbb; font-size: 12px; }
+main { padding: 18px; max-width: 650px; margin: auto; }
+h2 { color: #f4c66b; }
+.card {
+  background: #1d2b36;
+  padding: 18px;
+  border-radius: 14px;
+  margin: 14px 0;
+}
+.score {
+  font-size: 32px;
+  font-weight: bold;
+  color: #f4c66b;
+  margin: 12px 0;
+}
+button {
+  background: #d9a441;
+  color: #101820;
+  border: none;
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-weight: bold;
+  margin: 5px 3px;
+  cursor: pointer;
+}
+nav {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  background: #192631;
+  padding: 12px 4px;
+  position: sticky;
+  top: 0;
+}
+nav button { font-size: 12px; }
+.section { display: none; }
+.section.active { display: block; }
+input {
+  padding: 12px;
+  width: 100%;
+  margin: 8px 0;
+  border-radius: 8px;
+  border: 1px solid #d9a441;
+}
+footer {
+  text-align: center;
+  color: #aaa;
+  padding: 25px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">🏏 MATCHMITRA</div>
+  <div class="tagline">PLAY. SCORE. CONNECT.</div>
+</header>
+
+<nav>
+  <button onclick="showPage('home')">Home</button>
+  <button onclick="showPage('matches')">Matches</button>
+  <button onclick="showPage('teams')">Teams</button>
+  <button onclick="showPage('score')">Scoring</button>
+</nav>
+
+<main>
+
+<section id="home" class="section active">
+  <h2>Welcome, Cricket Lover!</h2>
+  <p>Your cricket world starts here.</p>
+
+  <div class="card">
+    <h3>🏆 Cricket Platform</h3>
+    <p>Manage teams, matches and tournaments.</p>
+    <button onclick="showPage('matches')">
+      Explore Matches
+    </button>
+  </div>
+
+  <div class="card">
+    <h3>🔥 Featured Match</h3>
+    <p>Warriors XI vs Kings XI</p>
+    <div class="score">156/4 (18.0)</div>
+    <p>Demo score – not a live match.</p>
+  </div>
+</section>
+
+<section id="matches" class="section">
+  <h2>Match Centre</h2>
+  <div class="card">
+    <h3>Warriors XI vs Kings XI</h3>
+    <p>Local Cricket League</p>
+    <p>Match Status: Sample Result</p>
+    <div class="score">156/4</div>
+  </div>
+  <div class="card">
+    <h3>Upcoming Matches</h3>
+    <p>More fixtures coming soon!</p>
+  </div>
+</section>
+
+<section id="teams" class="section">
+  <h2>My Teams</h2>
+  <div class="card">
+    <h3>Create Your Team</h3>
+    <input id="teamName" placeholder="Enter team name">
+    <button onclick="createTeam()">Create Team</button>
+    <div id="teamList"></div>
+  </div>
+</section>
+
+<section id="score" class="section">
+  <h2>Live Scoring Demo</h2>
+  <div class="card">
+    <h3 id="batting">Warriors XI</h3>
+    <div class="score" id="runs">0/0</div>
+    <p>Overs: <span id="overs">0.0</span></p>
+    <p>Runs: <span id="total">0</span></p>
+    <p>Wickets: <span id="wickets">0</span></p>
+
+    <button onclick="addRun(1)">+1 Run</button>
+    <button onclick="addRun(2)">+2 Runs</button>
+    <button onclick="addRun(4)">+4</button>
+    <button onclick="addRun(6)">+6</button>
+    <button onclick="addBall()">Dot Ball</button>
+    <button onclick="addWicket()">Wicket</button>
+    <button onclick="resetScore()">Reset</button>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  MATCHMITRA © 2026
+  <p>Every Match Has A Story.</p>
+</footer>
+
+<script>
+let total = 0;
+let wickets = 0;
+let balls = 0;
+
+function showPage(page) {
+  document.querySelectorAll('.section').forEach(s => {
+    s.classList.remove('active');
+  });
+  document.getElementById(page).classList.add('active');
+}
+
+function updateScore() {
+  document.getElementById('runs').textContent =
+    total + "/" + wickets;
+  document.getElementById('total').textContent = total;
+  document.getElementById('wickets').textContent = wickets;
+  document.getElementById('overs').textContent =
+    Math.floor(balls / 6) + "." + (balls % 6);
+}
+
+function addRun(n) {
+  if (wickets >= 10 || balls >= 120) return;
+  total += n;
+  balls++;
+  updateScore();
+}
+
+function addBall() {
+  if (wickets >= 10 || balls >= 120) return;
+  balls++;
+  updateScore();
+}
+
+function addWicket() {
+  if (wickets >= 10 || balls >= 120) return;
+  wickets++;
+  balls++;
+  updateScore();
+}
+
+function resetScore() {
+  total = 0;
+  wickets = 0;
+  balls = 0;
+  updateScore();
+}
+
+function createTeam() {
+  const name = document.getElementById('teamName').value.trim();
+  if (!name) {
+    alert("Please enter team name!");
+    return;
+  }
+  const team = document.createElement('p');
+  team.textContent = "🏏 " + name;
+  document.getElementById('teamList').appendChild(team);
+  document.getElementById('teamName').value = "";
+}
+</script>
+
+</body>
+</html>
